@@ -271,9 +271,9 @@ cmd_safe_pull() {
 # 8. Fast Pre-Flight Check run before general myLinux commands
 cmd_preflight() {
     local subcmd="${1:-}"
-    # Skip preflight for help, cd, diff, or recursive calls
+    # Skip preflight for help, cd, diff, replace, or recursive calls
     case "$subcmd" in
-        ""|-h|--help|help|cd|diff|sync|update)
+        ""|-h|--help|help|cd|diff|sync|update|replace|camera-review|camera-timelapse)
             return 0
             ;;
     esac

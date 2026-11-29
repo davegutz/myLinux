@@ -15,6 +15,7 @@ usage() {
     echo "  diff                  Show unstaged changes in the myLinux repository"
     echo "  camera                Install and configure security camera NVR (motionEye)"
     echo "  camera-review         Browse recorded camera captures (feh / vlc)"
+    echo "  replace               Find and replace text in files (wildcards supported)"
     echo "  autostart [DE]        Manage autostart packages (cosmic | gnome | plasma | detect | status)"
     echo "  daemon [action]       Manage rclone daily backup daemon (status | enable | disable | run | logs)"
     echo "  security [action]     Security scanner & audit (scan | enable | disable | timer | logs)"
@@ -53,6 +54,10 @@ case "$1" in
     camera-timelapse)
         shift
         camera-timelapse "$@"
+        ;;
+    replace)
+        shift
+        "$REPO_DIR/common/.local/bin/replace" "$@"
         ;;
     status)
         if [[ "${2:-}" == "-r" || "${2:-}" == "--remote" ]]; then

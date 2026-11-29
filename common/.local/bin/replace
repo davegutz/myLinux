@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# replace - In-place search and replace utility for files with wildcard support
+# Part of myLinux system configuration & utilities
+
+set -o pipefail
+
+usage() {
+    echo "Usage: replace <search_string> <replace_string> <file_path...>"
+    echo ""
+    echo "Replaces all occurrences of search_string with replace_string in-place across"
+    echo "the specified files, destroying original content."
+    echo ""
+    echo "Arguments:"
+    echo "  search_string   Exact literal string to find"
+    echo "  replace_string  Replacement text"
+    echo "  file_path...    One or more file paths or wildcard patterns (* and ? supported)"
+    echo ""
+    echo "Examples:"
+    echo "  replace 'foo' 'bar' file.txt"
+    echo "  replace 'http://' 'https://' *.html"
+    echo "  replace 'old_version' 'new_version' 'config_?.xml'"
+    echo "  replace 'TODO' 'DONE' 'src/**/*.py'"
+}
+
+if [ "$#" -lt 3 ]; then
+    if [ "$#" -eq 1 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ] || [ "$1" = "help" ]; }; then
+        usage
+        exit 0
+    fi
+    echo "Error: Missing required arguments." >&2
+    echo "" >&2
+    usage >&2
+    exit 1
+fi
+
+search_string="$1"
+replace_string="$2"
+shift 2
+
+if [ -z "$search_string" ]; then
+    echo "Error: search_string cannot be empty." >&2
+    exit 1
+fi
+
+shopt -s nullglob globstar
+
+file_list=()
+
+for arg in "$@"; do
+    # Expand tilde if passed quoted like "~/..."
+    arg="${arg/#\~/$HOME}"
+
+    # Check if argument contains wildcards
+    if [[ "$arg" == *"*"* || "$arg" == *"?"* || "$arg" == *"["* ]]; then
+        old_ifs="$IFS"
+        IFS=
+        expanded=( $arg )
+        IFS="$old_ifs"
+
+        if [ ${#expanded[@]} -eq 0 ]; then
+            echo "Warning: No files match pattern: '$arg'" >&2
+        else
+            for f in "${expanded[@]}"; do
+                if [ -f "$f" ]; then
+                    file_list+=("$f")
+                fi
+            done
+        fi
+    else
+        if [ -f "$arg" ]; then
+            file_list+=("$arg")
+        elif [ -d "$arg" ]; then
+            echo "Warning: '$arg' is a directory, skipping." >&2
+        else
+            echo "Warning: File not found: '$arg'" >&2
+        fi
+    fi
+done
+
+if [ ${#file_list[@]} -eq 0 ]; then
+    echo "Error: No matching files to process." >&2
+    exit 1
+fi
+
+# Perform in-place literal replacement
+if command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import sys
+import os
+
+search_str = sys.argv[1]
+replace_str = sys.argv[2]
+raw_files = sys.argv[3:]
+
+# Deduplicate files by real path while preserving order
+seen = set()
+files = []
+for f in raw_files:
+    try:
+        real_p = os.path.realpath(f)
+        if real_p not in seen:
+            seen.add(real_p)
+            files.append(f)
+    except OSError:
+        files.append(f)
+
+total_files_modified = 0
+total_replacements = 0
+
+for path in files:
+    try:
+        with open(path, "r", encoding="utf-8", errors="surrogateescape") as fh:
+            content = fh.read()
+    except Exception as err:
+        print(f"Error reading \x27{path}\x27: {err}", file=sys.stderr)
+        continue
+
+    count = content.count(search_str)
+    if count > 0:
+        new_content = content.replace(search_str, replace_str)
+        try:
+            with open(path, "w", encoding="utf-8", errors="surrogateescape") as fh:
+                fh.write(new_content)
+            print(f"Replaced {count} occurrence(s) in: {path}")
+            total_files_modified += 1
+            total_replacements += count
+        except Exception as err:
+            print(f"Error writing \x27{path}\x27: {err}", file=sys.stderr)
+
+print(f"Done: Replaced {total_replacements} occurrence(s) across {total_files_modified} file(s).")
+' "$search_string" "$replace_string" "${file_list[@]}"
+elif command -v perl >/dev/null 2>&1; then
+    SEARCH="$search_string" REPLACE="$replace_string" perl -pi -e '
+        BEGIN { $s = $ENV{"SEARCH"}; $r = $ENV{"REPLACE"} }
+        s/\Q$s\E/$r/ge;
+    ' "${file_list[@]}"
+    echo "Done: Replaced occurrences using perl."
+else
+    echo "Error: Neither python3 nor perl is installed for safe literal string replacement." >&2
+    exit 1
+fi

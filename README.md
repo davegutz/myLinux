@@ -805,6 +805,8 @@ The shared `common` dotfiles package includes helper utilities stowed into `~/.l
   * `camera-review --dir <path>`: Review a specific captures directory.
 * **`camera-timelapse`**:
   * `camera-timelapse [dir] [output.mp4]`: Renders all `.jpg` snapshots into an accelerated 10 fps timelapse video using ffmpeg.
+* **`replace`**:
+  * `replace <search_string> <replace_string> <file_path...>`: Replaces all occurrences of `search_string` with `replace_string` in-place across specified files (supports `*` and `?` wildcards). Also callable via `myLinux replace ...`.
 
 ---
 

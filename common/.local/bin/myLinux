@@ -35,6 +35,7 @@ usage() {
     echo ""
     echo -e "${YELLOW}${BOLD}System Maintenance & Performance:${NC}"
     echo -e "  ${GREEN}myLinux clean${NC}                 Reclaim disk space, purge old kernels/snaps, and fstrim"
+    echo -e "  ${GREEN}myLinux replace <search> <replace> <files...>${NC} Find and replace text in files (wildcards supported)"
     echo -e "  ${GREEN}myLinux tune-io${NC}               Optimize systemd-homed LUKS eMMC/SSD I/O performance"
     echo -e "  ${GREEN}myLinux security [scan|logs]${NC}  Run system security scan and audit"
     echo -e "  ${GREEN}myLinux fonts${NC}                 Install and verify JetBrains Mono Nerd Font"
@@ -85,6 +86,10 @@ case "${1:-}" in
         ;;
     clean)
         "$REPO_DIR/scripts/clean_root.sh"
+        ;;
+    replace)
+        shift
+        "$REPO_DIR/common/.local/bin/replace" "$@"
         ;;
     tune-io|homed)
         shift
