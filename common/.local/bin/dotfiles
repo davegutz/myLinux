@@ -215,18 +215,19 @@ case "$1" in
                 ;;
             lock)
                 echo "Manually locking financial and secrets vaults..."
+                if pgrep -x cryptomator >/dev/null 2>&1 || pgrep -f "^/usr/bin/cryptomator|^/opt/cryptomator|org\.cryptomator\.Cryptomator" >/dev/null 2>&1; then
+                    echo "Terminating Cryptomator application to lock all vaults cleanly..."
+                    flatpak kill org.cryptomator.Cryptomator 2>/dev/null || pkill -TERM -x cryptomator 2>/dev/null || true
+                    sleep 1
+                fi
                 for vname in FinanceVault SecretsVault; do
                     vault_mount="$HOME/.local/share/Cryptomator/mnt/$vname"
                     if mountpoint -q "$vault_mount" 2>/dev/null || grep -q "$vault_mount" /proc/mounts 2>/dev/null; then
-                        fusermount -u -z "$vault_mount" 2>/dev/null || fusermount3 -u -z "$vault_mount" 2>/dev/null || true
+                        fusermount -u "$vault_mount" 2>/dev/null || fusermount3 -u "$vault_mount" 2>/dev/null || fusermount3 -u -z "$vault_mount" 2>/dev/null || true
                         rmdir "$vault_mount" 2>/dev/null || true
                         echo "Unmounted $vault_mount"
                     fi
                 done
-                if pgrep -x cryptomator >/dev/null 2>&1 || pgrep -f "^/usr/bin/cryptomator|^/opt/cryptomator|org\.cryptomator\.Cryptomator" >/dev/null 2>&1; then
-                    flatpak kill org.cryptomator.Cryptomator 2>/dev/null || pkill -TERM -x cryptomator 2>/dev/null || true
-                    echo "Terminated Cryptomator application."
-                fi
                 sed -i '/FinanceVault/d' "$HOME/.config/gtk-3.0/bookmarks" 2>/dev/null || true
                 veracrypt_mount=""
                 for cand in "/run/media/veracrypt1" "/media/veracrypt1"; do

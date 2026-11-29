@@ -91,9 +91,9 @@ if command -v systemctl >/dev/null 2>&1; then
     systemctl --user enable --now rclone-daily-backup.timer 2>/dev/null || true
 fi
 
-# 3b. Ensure Cryptomator is installed and synchronize rclone/rclone.conf from SecretsVault (120s timeout)
+# 3b. Synchronize rclone/rclone.conf from SecretsVault (non-blocking if local secrets exist)
 if [ -x "$DOTFILES_DIR/scripts/sync_secrets_vault.sh" ]; then
-    "$DOTFILES_DIR/scripts/sync_secrets_vault.sh" sync || true
+    "$DOTFILES_DIR/scripts/sync_secrets_vault.sh" sync --auto || true
 fi
 
 # 4. Optional full system package update

@@ -117,6 +117,16 @@ cleanup_stale_mount() {
     fi
 }
 
+check_ghost_mount() {
+    if is_cryptomator_running && ! mountpoint -q "$VAULT_MOUNT" 2>/dev/null; then
+        if pgrep -f "fusermount3.*SecretsVault" >/dev/null 2>&1; then
+            echo -e "${YELLOW}[NOTICE] Detected desynchronized Cryptomator FUSE state for SecretsVault.${NC}"
+            echo -e "${YELLOW}         Cryptomator GUI may show SecretsVault as 'Unlocked' while the OS mount is inactive.${NC}"
+            echo -e "${YELLOW}         In Cryptomator, click 'Lock Vault' and then 'Unlock' again, or restart Cryptomator.${NC}"
+        fi
+    fi
+}
+
 detect_secrets_mount() {
     cleanup_stale_mount
 
@@ -172,6 +182,7 @@ wait_for_unlock() {
     fi
 
     mkdir -p "$HOME/.local/share/Cryptomator/mnt"
+    check_ghost_mount
     echo -e "${CYAN}==> Opening Cryptomator to unlock SecretsVault ($VAULT_STORAGE)...${NC}"
     echo -e "    Please unlock ${BOLD}SecretsVault${NC} in Cryptomator (waiting up to ${BOLD}${timeout}s${NC} before moving on)..."
     notify "normal" "Unlock Cryptomator SecretsVault" "Please unlock SecretsVault within ${timeout}s to sync rclone.conf."
@@ -316,6 +327,8 @@ sync_files_with_vault() {
 }
 
 cmd_unlock_and_sync() {
+    local mode="${1:-}"
+
     echo -e "${BLUE}====================================================${NC}"
     echo -e "${BLUE}   Synchronizing Secure Files (SecretsVault)        ${NC}"
     echo -e "${BLUE}====================================================${NC}"
@@ -325,6 +338,24 @@ cmd_unlock_and_sync() {
         echo -e "    To create it and store rclone/rclone.conf for Git/GitHub:"
         echo -e "    Run: ${CYAN}myLinux secrets setup${NC}"
         return 0
+    fi
+
+    # Check if SecretsVault is already unlocked
+    local active_mnt=""
+    if active_mnt="$(detect_secrets_mount)"; then
+        VAULT_MOUNT="$active_mnt"
+        echo -e "${GREEN}==> SecretsVault is already unlocked at: $VAULT_MOUNT${NC}"
+        sync_files_with_vault "$VAULT_MOUNT"
+        return 0
+    fi
+
+    # In automated mode (e.g. routine dotfile sync), do not stall for 120s if local secrets already exist
+    if [ "$mode" = "--auto" ] || [ "$mode" = "auto" ]; then
+        if [ -f "$RCLONE_CONF_LOCAL" ] && [ -f "$SSH_KEY_LOCAL" ]; then
+            echo -e "${CYAN}==> SecretsVault is locked. Local secrets (rclone.conf, SSH key) are already present.${NC}"
+            echo -e "    Skipping vault unlock prompt. (Run '${BOLD}myLinux secrets sync${NC}' to explicitly unlock and synchronize secrets.)"
+            return 0
+        fi
     fi
 
     if wait_for_unlock "$UNLOCK_TIMEOUT"; then
@@ -429,16 +460,25 @@ cmd_pull() {
 cmd_lock() {
     local active_mnt=""
     if active_mnt="$(detect_secrets_mount)"; then
-        echo -e "${BLUE}==> Auto-locking SecretsVault at $active_mnt...${NC}"
+        echo -e "${BLUE}==> Flushing SecretsVault at $active_mnt...${NC}"
         sync -f "$active_mnt" 2>/dev/null || sync
-        fusermount -u -z "$active_mnt" 2>/dev/null || fusermount3 -u -z "$active_mnt" 2>/dev/null || true
-        rmdir "$active_mnt" 2>/dev/null || true
-        # Also close Cryptomator if FinanceVault is not actively mounted
+
+        # If FinanceVault is not actively mounted, cleanly terminate Cryptomator.
+        # This properly unmounts all vaults and purges encryption keys from RAM without desync.
         local fin_mnt="$HOME/.local/share/Cryptomator/mnt/FinanceVault"
         if ! mountpoint -q "$fin_mnt" 2>/dev/null; then
+            echo -e "${BLUE}==> Closing Cryptomator to lock vaults cleanly...${NC}"
             flatpak kill org.cryptomator.Cryptomator 2>/dev/null || pkill -TERM -x cryptomator 2>/dev/null || true
+            sleep 1
+            echo -e "${GREEN}==> SecretsVault locked and Cryptomator closed.${NC}"
+        else
+            # FinanceVault is actively in use. Do not pull the rug out with 'fusermount -u -z',
+            # because Cryptomator GUI does not support external partial unmounts and will enter
+            # an invalid 'unlocked in GUI but unmounted in VFS' state. Leaving it mounted avoids UI desync.
+            echo -e "${YELLOW}==> Note: FinanceVault is currently in use in Cryptomator.${NC}"
+            echo -e "    Leaving SecretsVault mounted to prevent Cryptomator UI state desync."
+            echo -e "    (Lock SecretsVault directly in Cryptomator GUI when finished)."
         fi
-        echo -e "${GREEN}==> SecretsVault flushed, unmounted, and locked.${NC}"
     else
         echo -e "${GREEN}==> SecretsVault is already locked.${NC}"
     fi
@@ -569,7 +609,8 @@ cmd_setup() {
 
 case "${1:-sync}" in
     sync|unlock)
-        cmd_unlock_and_sync
+        shift || true
+        cmd_unlock_and_sync "$@"
         ;;
     push|save)
         cmd_push
