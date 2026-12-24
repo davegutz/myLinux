@@ -11,6 +11,7 @@ import urllib.request, json
 try:
     req = urllib.request.Request(
         "https://wttr.in/Meredith,NH?format=j1",
+        #"https://wttr.in/Buenos+Aires,Argentina?format=j1",
         headers={"User-Agent": "curl/7.68.0"}
     )
     with urllib.request.urlopen(req, timeout=4) as resp:
