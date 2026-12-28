@@ -14,7 +14,7 @@ BaseAccount=Assets:Katherine Checking *1871
 ColumnTypes=None;Date;Description;Amount;Amount;None;
 
 [dialogs/import/generic_matcher/account_matcher]
-column_order=name;type;commodity;account-code;description;lastnum;present;present_report;balance;balance_report;balance-period;cleared;cleared_report;reconciled;reconciled_report;last-recon-date;future_min;future_min_report;total;total_report;total-period;account-color;account-balance-limit;notes;tax-info;hidden;placeholder;opening-balance;online-id;earliest-date;
+column_order=name;type;commodity;account-code;description;lastnum;present;present_report;balance;balance_report;balance-period;cleared;cleared_report;reconciled;reconciled_report;last-recon-date;future_min;future_min_report;total;total_report;total-period;account-color;account-balance-limit;notes;tax-info;hidden;placeholder;opening-balance;online-id;
 type_visible=true
 commodity_visible=false
 commodity_width=0
@@ -301,7 +301,7 @@ Account_Types=-1
 Show_Hidden=false
 Show_ZeroTotal=true
 Show_Unused=true
-column_order=name;type;commodity;account-code;description;lastnum;present;present_report;balance;balance_report;balance-period;cleared;cleared_report;reconciled;reconciled_report;last-recon-date;future_min;future_min_report;total;total_report;total-period;account-color;account-balance-limit;notes;tax-info;hidden;placeholder;opening-balance;earliest-date;
+column_order=name;type;commodity;account-code;description;lastnum;present;present_report;balance;balance_report;balance-period;cleared;cleared_report;reconciled;reconciled_report;last-recon-date;future_min;future_min_report;total;total_report;total-period;account-color;account-balance-limit;notes;tax-info;hidden;placeholder;opening-balance;
 name_width=455
 type_visible=false
 type_width=0
@@ -494,11 +494,11 @@ debit_width=96
 credit_width=96
 
 [Window 1]
-PageCount=6
+PageCount=2
 FirstPage=1
-PageOrder=4;6;5;3;2;1;
-WindowPosition=20;20;
-WindowGeometry=948;987;
+PageOrder=2;1;
+WindowPosition=0;0;
+WindowGeometry=1222;987;
 WindowMaximized=false
 ToolbarVisible=true
 SummarybarVisible=true
@@ -511,7 +511,7 @@ AccountTypes=-1
 ShowHidden=false
 ShowZeroTotal=true
 ShowUnused=true
-SelectedAccount=Unspecified
+SelectedAccount=Assets:Joint Checking *4619
 OpenAccount1=Assets
 OpenAccount2=Assets:FREE REWARDS CK, *2680
 OpenAccount3=Joint Expenses
@@ -520,42 +520,6 @@ OpenAccount5=Liabilities
 NumberOfOpenAccounts=5
 
 [Page 2]
-PageType=GncPluginPageRegister
-PageName=Unspecified
-RegisterType=Account
-AccountName=Unspecified
-AccountGuid=e4a5f22c443f43328ee10caeb00f3676
-RegisterStyle=Ledger
-DoubleLineMode=false
-
-[Page 3]
-PageType=GncPluginPageRegister
-PageName=Chase Prime CC D *8079
-RegisterType=Account
-AccountName=Liabilities:Chase Prime CC D *8079
-AccountGuid=1985603fa823407da8b7ef7650e27315
-RegisterStyle=Ledger
-DoubleLineMode=false
-
-[Page 4]
-PageType=GncPluginPageRegister
-PageName=FREE REWARDS CK, *2680
-RegisterType=Account
-AccountName=Assets:FREE REWARDS CK, *2680
-AccountGuid=1409566365cf41e280e19e35e33ee732
-RegisterStyle=Ledger
-DoubleLineMode=false
-
-[Page 5]
-PageType=GncPluginPageRegister
-PageName=Excess HSA
-RegisterType=Account
-AccountName=Assets:FREE REWARDS CK, *2680:Excess HSA
-AccountGuid=8bd8731cd861413c82ac60d37c6e22b8
-RegisterStyle=Ledger
-DoubleLineMode=false
-
-[Page 6]
 PageType=GncPluginPageReport
 PageName=Transaction Report
-SchemeOptions=(let ((options (gnc:report-template-new-options/report-guid "2fe3b9833af044abb929a88d5a59620f" "Transaction Report"))) (let ((option (gnc:lookup-option options                                  "Accounts"                                  "Accounts")))   ((lambda (o) (if o (gnc:option-set-value o '("bc50095fe04a457397b416f136a12c21")))) option)) (let ((option (gnc:lookup-option options                                  "Accounts"                                  "Filter Type")))   ((lambda (o) (if o (gnc:option-set-value o 'include))) option)) (let ((option (gnc:lookup-option options                                  "Accounts"                                  "Filter By…")))   ((lambda (o) (if o (gnc:option-set-value o '("7bebdedd32f0433e996b131bcd01b038" "29d945793c1042a6b5d1be6b0a472a33" "1e6b726a21bf44338689d0ec8a736cff" "d0f998541f664489916aed6c78699ec8" "01b1c68ab0f04ce9b98da135e2a0f05d" "fb9d25df6cf74c8498bcdf0901337074" "e8008d2a6c2f46b487d254d22f71c128" "e02e5a746c204efea8d96d3c691cbaa8" "553a08d4afee4726b18ba1484331b113" "c8ef794c1fe24e70b182c3fe921fcc3f" "ca13ef6a539b499bae6958e6b88144cf" "7bbf6070c2b84494a41447db0baecaff" "b6e86c11cc604080a2dd660440f44556" "13b357f5db374b32b5fe1bd299b535ef" "7199ee4127244660af31dba7f70032a3" "4ca8c7dfd9714f64a7a4bb80acc881cb" "dfdc9dfe13c24839ae1770d881d41988" "392a452cd78e44fd90269a0165e0357e" "43438591abc44e9e88c7d53bcdd98b2d" "522efca6ce2347e7907be417d2decd42" "4c058d106f9448b186776f88c2128eee" "40ea6b9047bd41ca892bac52275b1a88" "fa047cf910ee46119f989658e1983193" "4327707e85854519afd13e97bf2143f3" "4ca8ce551ffc4bf69462865a0b76e6b5" "1ecb74f8c0994ec5b2c44f526e3dcf41" "10d3809fedb7468c9b4a757dea6b1c6f" "34b5ae564a6d4165ba2884ff8dc6a0ce" "d03da1f88d8e43dfa88a30be1a03c2cf" "8aff1e8abe9d4145bf25e320556d0be8" "ef0b90be51524dafa42a32198803a9c5" "c4fedb5ba96c437c8099b938a71e3445" "ddbbee5b8d5144d7b79a57b4ed05e0f3" "48e2b3311a944d80be03d1e084d96524" "9037ba22b28344729ca8e378b5b09b30" "cd5a287088134a11bf5df32517becd05" "c38c27e8ac9743ed963e2d8c9fdb3350" "8d52f15474074117b85ac533bb4767ea" "dea5bbd763e940d0a2bb41eb1598d77d" "e619e3e318044c6f9185a3d842c1bec1" "0788ed24acf7425a911a6c31f2017611" "e4bc1656bbdf448eab147cb2119e6c82" "aa65647f9c2b44d4a3c5ead14e53245f" "18ef06c8f83e4b35a57016403502776e" "a9eedecdca2b4b07bbd27964eb16e3be" "244caa1a973a48dcb9b979601cd9aa65" "58069b8f5fe547d3b77e159b611ebdea" "6eb488c107eb46b4a3db72d0adf2f582" "18227c47703e46978dde925b64e7b66e" "a2d3dc0f4db7463298e88be4f3333f0d" "061443fa91c448dcb1e0822b6bfb07b5" "814d7ea6f2154408810f7a14857fea1e" "3eb08fbef1b147b09883693a9af45313" "f774a7dc27b3439f983fa293d93878fa" "d424041bdd31454f89e892b77113de97" "29a6c6966dd14b5ab05f5ae05fa9e307" "e8b10db0bc97491c81d0e853347609ac" "0a0a119a3eaf4e7f904f6ace77e959c3" "f52315e9eb7d450db004a247006715cd" "b1ed621364194f24821ee61ae5a2b9dc" "7ef8177935164e318da6080f90cbbbaf" "85c98e70fb334d2f9cfeb4b9b7b18f9d" "84e9120b6b7a422fb37ab5903da86848" "11cc83c0e3d841a9a4b8be3babb709c9" "c80d6955fb6345879e4fe10214b5a05d" "9fa7828a43634c9493bb0f955dfee18b" "4173d88a344147458d8c5138113e8fbe" "274265c061344b33bd4cab6e50fe03b9" "06af91b90e284fbaa6dc26b5c2d6b0f4" "00a5935cbc2649e791a4b97d39889458" "53dba5645d99470bbccdc283e9114009" "5cdcb3e7dd0f4d57b8c708bebe9ff819" "f7ef0113403a4c8fbf2398f3fa727f91" "8c9c6c47ab1642cb929974ffa67e0049" "e14ef47c911247d989dfd1190b708b85" "1d0b36ddd1914703a467604df476df05" "a04aba6b702f4a4fa8cc68c1a5c4c50b" "71406c80efdb4eceac71f288599cd2a5" "0e5b5234a9f448fd87317a5e95d4b47a" "7c38d00db9f34c1c90050ffe390b678f" "efb4b1ab8de5452fbf59839416c5c9f6")))) option)) (let ((option (gnc:lookup-option options                                  "General"                                  "Start Date")))   ((lambda (o) (if o (gnc:option-set-value o '(absolute . 1793012340)))) option)) (let ((option (gnc:lookup-option options                                  "General"                                  "End Date")))   ((lambda (o) (if o (gnc:option-set-value o '(absolute . 1794653940)))) option))   (gnc:restore-report-by-guid-with-custom-template 0 "2fe3b9833af044abb929a88d5a59620f" "Transaction Report" "" options) )
+SchemeOptions=(let ((options (gnc:report-template-new-options/report-guid "2fe3b9833af044abb929a88d5a59620f" "Transaction Report"))) (let ((option (gnc:lookup-option options                                  "Accounts"                                  "Accounts")))   ((lambda (o) (if o (gnc:option-set-value o '("61058be96f8045f280abf29d8e27cf9c" "81d2909422804bfdaed7ccacb31c74b9")))) option)) (let ((option (gnc:lookup-option options                                  "Accounts"                                  "Filter Type")))   ((lambda (o) (if o (gnc:option-set-value o 'include))) option)) (let ((option (gnc:lookup-option options                                  "Accounts"                                  "Filter By…")))   ((lambda (o) (if o (gnc:option-set-value o '("5b04d1ff10f44428b898d17901a59b95" "9d80122869334d978c1288bfcc109cef" "ca4428e5119a4dd5895e9996d36ae5c6" "07fcca83074a47e284efd66e7ddd83fc" "6c9adfdf75514b0da6d662cba95c1522" "bce836a1a19048ba8ce4b916ab121524" "73de9fe314a84a8e8e9b0d173158f8e2" "e2bbc86e43d742cabc7edfcae2e95ae3" "c28d1f524f3946ca9abf8d4900e3a9ba" "5a1a0925fe5d42e3aba54b1b30b38ff8" "4d932bd2df2540c2802f310de80be211" "76ca6cd106284350bb032c293c916f1d" "93f5b1785ee14d0db4af05a508e2e4a2" "8e156c8a4ce646e0acebbae530ac1a41" "ea03fb3774714c7eb50a549b456c05c9" "607b76f9035746e09f88d4ceeedb8131" "d1a9c0fee5ab4929b6a31b37611e3671" "438ad4e370784780bf52526a16039511" "25a07d4e3d4947d593d01ef5bf103c76" "402e3225f1a64f719bd49c7eded23180" "05c725a93d334fc3be8f45386f21f7e2" "85ca6e1795304dfabcfaa7367d64c816" "5ed753a62a7c4c38821f9ad44f9c3286" "e0556991380d46b282ae55d5fdc0b73f" "3b54e4274ce3487da4e2c24f75cc5e96" "b63d3688dbe94b6f806dc345e440a2f3" "9b195f9c0d0840f1b566f5ac7128f993" "fcd394d0917044d2876d913fb8ee2848" "e168973d09454d11b9bb5629bf2cc80c" "41327ac9518941bc9f9c7bf2a9643f12" "dafae2db5f21432ea6f04494593949f5" "9aca97b4578e4805a46c982745beb32a" "49264dd0c76440d0823f873e25ee2357" "c6fa136e79c54ebbb5440ed892260e59" "b807f21feb3c4dd9962a3be39eed062e" "e6b48491c1ae4fa08a95afe6a651c174" "2501c690400e4cfc81a546af456c888c" "175455d2e4ad44d5b60b1d3491bbbbf4" "2e6cff791e95484aabb676a57747d0d8" "0fcacee8a31b4043ad2c87c2930e16db" "8902cacf17234bc3a09ca5e0c18aa7ba" "8d66b31bb0494e9b85d6a8f90d79223f" "dd5ddf3321cb45f6b4503a420a28fabb" "97f364313b5f41a988569b92fc89b57c" "394d6b26bbce46d1802a7778ec109a3e" "67952321faed484f881039a7485e32c3" "b89f7b83dc6247f1afbec210570da496" "b095d89581614837a39474d9f3baee52" "7761155fb4334f6ab99ff8981d18215b" "07d0bef2a99c430f99914dbb5dc9e3a7" "4f425610aa124ee4937910d4a9a57af7" "5975bf2239ee4060b150392dd5346c5f" "00026b88f5664592b5b7537caf11cf17" "cc4189852cbf4bc5b9df0d2d7d962057" "f80bb3340f7642ac894fb4209c82de1f" "24490e47e3ec44f5ad98262df1f62f50" "af68c0511a3648cb88e39f0499c3ebaf" "6f85317c7ec14498bc244e337cc8ba76" "c1a570b536504f4e87ebb790f73569a9" "d8b5f57cd45d4a8d8e3cf274c7d0f66a" "760f430d2b28490c849bfd2ec48995f2" "944d9a3791724b159257d2168f73d465" "0934be1f2d9749e6889cd79b5eea480f" "ffcb58b2ca0745728efd1688a553c114" "0d283cf5228d4377b96a4a8fbeeb2144" "820080480e8549e3a6d028cc1cfe1508" "ae9ccb9b1b1542d480f81c7ce6efc4b3" "93c787b3647f4d428f3393f642964f28" "f28d27cda2864af5b1966dc7f454f80e" "e0b2ca99bd654230b418b284bbe8f7db" "a3412bcbc03b498eb80c20e177665897" "a4c78236a9ba4e1788cc2e5573a33539" "bd30240f24ef44f4bd5b217fc6674da3" "63a17197214c4cd3ad784c45497a8ab1" "e5c6777e4729478fb25351e996a705bf" "9231ed14a136444c9efba1fc93cac080" "64ea1a1503f34891a14661124998ca9f" "dec7a567f6cc45f780fe56c5c1d2a23b" "ba01053243df472bbc0d8a6ca14a1b80" "48cda0849a2f48558078382c5fb2e591" "d1653c386c90463c8fb261b7d9710ec9" "238ce248515643e8b2a1c342265d3328" "921e1ef5c9f048f4bfd577cf44629046" "7d88a5430914456cb96a37cfbdc0a50d" "9f27b890e6a343368157b69e0fdc499e" "d8a7bfdb0fe047d285353dd0bfa12f7f" "782868544e7f4a69b57f61563b96e8fc" "8b828218c877449f902c6b41c33b12c9" "ce39d006f3ce456a889d00957044cefb" "0a9cd41ed1a04a099a6fcada82df34bf" "93d018b8d7af46e2a991f00c6a2597ef" "57bac5b20b6a4496aad45a8b1239ea09" "26046b70dcd246619f51a6853c0bd4d6" "7729cbd90d984a9facf3f680955870b3" "48e5c8b2fa6b4ca4b79e698adbd6d9af" "683ea9f0f3b94fa1894bd5ce3fbf3f3d" "cb6544c798654e03ad94828324f6b645" "19ead37b2173483ca6263964196f2fa7" "60bbc2ab39214a76a6e8a027b71a50c1" "ff7c8322a4784ac3aabe605225f55ce4" "bfcb9a83665447feaba3637257bb1519")))) option)) (let ((option (gnc:lookup-option options                                  "General"                                  "Start Date")))   ((lambda (o) (if o (gnc:option-set-value o '(absolute . 1795949940)))) option)) (let ((option (gnc:lookup-option options                                  "General"                                  "End Date")))   ((lambda (o) (if o (gnc:option-set-value o '(absolute . 1797850740)))) option))   (gnc:restore-report-by-guid-with-custom-template 0 "2fe3b9833af044abb929a88d5a59620f" "Transaction Report" "" options) )
